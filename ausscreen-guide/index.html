@@ -1,0 +1,119 @@
+<!doctype html><html lang="en-AU"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>AusScreen Guide | Australian screening planner</title>
+<meta name="description" content="Explore six Australian screening pathways and build a private list of questions for your GP."><meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f3;color:#171214;font:16px/1.55 system-ui}main,header,footer{width:min(1060px,92%);margin:auto}header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}header{padding:23px 0;font-weight:750;font-size:21px;letter-spacing:-.8px}header span{color:#750c29}header b{display:inline-block;background:#670c24;color:white;border-radius:50% 50% 50% 8px;width:36px;text-align:center;margin-right:8px}button,a{color:#770e2a;font:inherit;font-weight:650;cursor:pointer}button{background:transparent;border:0;padding:10px;font-size:15px;border-radius:10px}button:hover{background:#f6e8de}button.go{background:#680b25;color:white;padding:15px 23px}.go:hover{background:#350410}section,article,details{background:white;border:1px solid #e7dbd0;border-radius:19px;padding:24px}section{max-width:750px;margin:auto;padding:clamp(18px,4vw,44px)}.hero{position:relative;isolation:isolate;overflow:hidden;background:#120c0e;color:white;border-radius:26px;padding:clamp(26px,5vw,62px)}.hero svg{position:absolute;width:48%;right:-3%;top:0;height:100%;z-index:-1}.hero p{max-width:54%;color:#fff8ee;font-size:18px}.hero .go{background:#f1d097;color:#120c0e;margin:10px 0}.hero .go:hover{background:white}h1,h2,h3{line-height:1.1;letter-spacing:-.04em;margin:14px 0}h1{font:normal clamp(42px,5.7vw,72px)/1.02 Georgia;letter-spacing:-.045em}h2{font-size:30px}small,footer{font-size:14px;color:#57494a}.hero small{display:block;color:#f3e3d4}em{color:#f1d097}strong,.tag{font-size:12px;letter-spacing:1.45px;text-transform:uppercase;color:#750e29;font-weight:750}.hero strong{color:#f1d097}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:20px 0}details{padding:18px;margin:10px 0}summary{cursor:pointer;font-weight:700}summary::marker{color:#750e29}.grid details{margin:0;align-self:start}.grid summary{list-style:none}.grid summary:after{content:'＋';float:right;color:#810f2c}.grid details[open] summary:after{content:'−'}.grid strong{display:block;margin-bottom:10px}footer{padding:22px 0 38px}label{display:block;font-weight:550;margin:15px 0}input,select{font:inherit;color:inherit;border:1px solid #948077;background:white;border-radius:9px;padding:12px;width:100%;margin-top:6px;min-width:0}input[type=checkbox]{accent-color:#750e29;width:20px;height:20px;vertical-align:middle;margin:0 10px 2px 0}nav{margin-top:25px}progress{width:100%;accent-color:#750e29}aside{background:#f8eee5;padding:16px;border-radius:12px;margin:15px 0}.warn{background:#ffead0;color:#52091c}article{margin:14px 0;break-inside:avoid}.row>*{flex:1;min-width:0}fieldset{border:0;border-top:1px solid #dacbbb;margin:22px 0;padding:10px 0}legend{padding-right:10px;font-weight:bold}#err{color:#990629}a{overflow-wrap:anywhere}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero svg{opacity:.18;width:85%;right:-32%}.hero p{max-width:100%;font-size:16px}header{font-size:18px}article{padding:17px}.row{flex-wrap:wrap}.row>*{flex-basis:110px}}
+@media print{button,nav,progress{display:none}body{font-size:11pt;background:white}section,article{padding:8px}details{display:block}header{padding:0}}
+.hero{background:linear-gradient(110deg,#730b28 0%,#4c0618 51%,#090708 98%)}.hero .go:hover{background:#fff0cf;color:black}header b{color:#f1d097}.grid details,article{border-top:3px solid #caa360}aside{border-left:4px solid #bb9154}.warn{border-color:#730b28}:focus-visible{outline:3px solid #9b702c;outline-offset:3px}main:focus{outline:none}.hero :focus-visible{outline-color:white}@media print{body,article,aside{color:black;background:white}}
+</style>
+<header><div><b>✳</b>AusScreen <span>Guide</span></div><button onclick="resetGuide()">Start over</button></header><main tabindex="-1"></main>
+<footer>Independent educational guide · Australia · v1.0 · 17 December 2026<br>For adults without symptoms. This guide cannot diagnose conditions, confirm eligibility or replace your clinician. Seek medical advice promptly for symptoms, even after a normal screen. Confirm costs and referrals with your provider.
+<details><summary>Privacy and evidence</summary>Answers stay in this tab while you work. The guide uses no analytics, accounts, AI processing or patient database. Hosting providers may log requests. Printed or saved copies contain sensitive information. Clear the form after use. Source links open external sites without your answers. No government affiliation or clinical validation is claimed. Ask your provider whether AI assists image reading and how findings are reviewed.</details></footer>
+<script>
+function evaluate(d,history){
+ const a=+d.age, smoker=['Current','Former'].includes(d.smoke),py=history.reduce((n,[c,y])=>n+c*y,0)/20
+ const has=(...keys)=>keys.some(k=>d[k])
+ const start=d.first?30:d.diabetes?35:45
+ const f=parseInt(d.f),s=parseInt(d.s)
+ const cat=d.gutgene||d.unknown||(!f&&s)?0:f>=3||f===2&&(s>=2||s===1&&d.young)?3:f>=2||f===1&&(s||d.early)?2:1
+ const lung=a>=50&&a<=70&&smoker&&py>=30-1e-10&&(d.smoke==='Current'||d.quit==='Within 10 years'||d.enrolled)
+ const results=[
+ has('gene','chest','pastbreast')?'Specialist review|How do my genetic, treatment or cancer records affect surveillance?':has('fam','ovary','cluster','unknown','maternal','paternal')?'Family history|Can we review both sides of my family and estimate risk with a validated tool?':d.tissue!=='Yes'||d.sex!=='Female'?'Individual review|How do my anatomy, surgery and hormone history affect screening?':a<40?'Below program age|When should I revisit breast screening?':a<50?'Optional access|What are the trade-offs of starting before 50?':a<=74?'Invitation ages|When is my next BreastScreen mammogram?':'Optional access|Would continued screening benefit me?',
+ d.lungcare?'Specialist review|What follow-up has my treating team arranged?':d.smoke==='Unsure'||smoker&&d.smoke==='Former'&&!d.enrolled&&d.quit==='Unsure'?'Check history|Can we reconstruct my smoking history?':lung?(d.enrolled?'Returning participant|Can we check my register and recall date?':'Entry criteria to check|Can we confirm my history and discuss low-dose CT?'):'Outside usual entry criteria|Do my age and smoking records match the program rules?',
+ d.gutgene||d.polyps?'Specialist review|Which surveillance plan applies to my history?':!cat?'Clarify pedigree|Can we verify diagnoses and family relationships?':cat>1?'Family pattern '+cat+' to verify|Does this pattern change the starting age for colonoscopy?':a<45||a>74?'Outside kit ages|When should I review my bowel cancer risk?':a<50?'Kit on request|How do I request my first kit?':'Mailed kit ages|Can we check my last kit and register details?',
+ has('cvd','vascular')?'Existing disease|What is my prevention and follow-up plan?':d.renal||d.fh?'Clinical risk review|Does my condition change whether a risk calculator applies?':a>=start&&a<=79?'Assessment ages|Can we review my five-year risk? '+(d.risk==='5 to under 10%'?'Would a calcium score change a treatment decision?':''):'Individual review|When should we review my risk factors?',
+ 'knownbone' in d&&d.knownbone?'Existing care|What is my osteoporosis treatment and monitoring plan?':d.fracture?'Fracture history|Could this be a fragility fracture needing assessment?':has('steroids','ra','meno','secondary')?'Medical risk factors|Could my history justify a bone density assessment?':a>=70?'Age and fracture risk|Would DXA help, and do Medicare criteria apply?':a>=50&&(smoker||has('hip','weight','falls')||d.frax==='10% or higher')?'Fracture risk|Can we check my FRAX estimate and discuss DXA?':'Bone health|How can I protect my bones?',
+ d.aaa?'Known aneurysm|When is my planned follow-up?':d.familyAAA||d.vascular||a>=65&&(smoker||d.sex==='Male')?'Risk factors|Do my vascular and family histories warrant an ultrasound discussion?':'Individual review|What factors would make an ultrasound useful?']
+ return {py,cat,lung,results:results.map((v,i)=>d['r'+i]==='Abnormal / unresolved'?'Prompt follow-up|Contact your clinician promptly about this result. What assessment is needed?':d['r'+i]==='Under surveillance'?'Existing care|Follow your treating team’s plan. When is my next review?':v)}
+}
+if(typeof module!=='undefined')module.exports=evaluate
+
+</script><script>
+const main=document.querySelector('main'),today=new Date().toLocaleDateString('sv-SE')
+let d={},page=0,topics=[],count=1,labels={}
+Promise.resolve([
+  [
+    "Breast cancer",
+    "BreastScreen Australia",
+    "Women aged 50–74 are invited every two years. Free mammograms are also available at 40–49 and 75+. A family pattern of young diagnoses, male breast cancer or ovarian cancer can warrant formal assessment. Prior chest radiation, a pathogenic variant or previous cancer may require specialist surveillance. Density alone does not decide whether to add MRI or ultrasound.",
+    "Mammography can detect small cancers but uses low-dose X-rays and can lead to recalls or overdiagnosis. Confirm MRI costs separately.",
+    "https://www.health.gov.au/our-work/breastscreen-australia-program/about-the-breastscreen-australia-program",
+    "https://www.eviq.org.au/cancer-genetics/referral-guidelines/1620-breast-cancer-referring-to-genetics"
+  ],
+  [
+    "Lung cancer",
+    "National Lung Cancer Screening Program",
+    "Entry requires age 50–70 inclusive, no suggestive symptoms, at least 30 cigarette pack-years and current smoking or quitting within 10 years. Once in the program, passing 10 years since quitting alone does not end participation. Usual scans are about two years apart. Follow the actual recall letter.",
+    "Program low-dose CT scans are free for eligible participants. Consultations may cost extra. Early detection must be balanced against radiation and follow-up of benign nodules.",
+    "https://www.health.gov.au/sites/default/files/2026-01/national-lung-cancer-screening-program-guidelines_0.pdf#page=35"
+  ],
+  [
+    "Bowel cancer",
+    "National Bowel Cancer Screening Program",
+    "At average risk, request a free home stool test at 45–49. Kits are mailed at 50–74, generally every two years. A positive test needs prompt medical follow-up, usually colonoscopy. Do not repeat the kit to rule out cancer.",
+    "The kit detects hidden blood without radiation and can miss cancers. Colonoscopy can remove polyps but carries bleeding and perforation risks. Check fees. Family history practice points for confirmed categories 2 and 3 describe five-yearly colonoscopy to 74, starting at 50 or 40 respectively, or 10 years before the youngest first-degree diagnosis if earlier. Genetic syndromes need separate advice.",
+    "https://www.health.gov.au/our-work/national-bowel-cancer-screening-program/doing-a-bowel-screening-test/who-should-do-the-bowel-screening-test-and-who-should-not",
+    "https://www.racgp.org.au/getmedia/f448e12c-6e3f-4af2-8b4f-96fa678fc962/Family-history.pdf.aspx#page=11"
+  ],
+  [
+    "Cardiovascular disease",
+    "Australian CVD risk guideline · 2023",
+    "Without known disease, formal assessment generally covers ages 45–79, from 35 with diabetes or 30 for First Nations Australians. Five-year risk is low below 5%, intermediate from 5% to under 10%, and high from 10%. A clinician should check for high-risk conditions first.",
+    "A coronary calcium CT may clarify an uncertain treatment choice, especially at intermediate risk. It uses radiation, can miss non-calcified plaque and may cost extra. Age alone is not an indication. There is no automatic rescan schedule.",
+    "https://www.cvdcheck.org.au/"
+  ],
+  [
+    "Bone health",
+    "RACGP Red Book · 2024",
+    "For adults 50+ with lifestyle or family risks, a ten-year FRAX major fracture estimate of 10% or more supports DXA. Certain diseases and medicines can warrant direct assessment. A low-trauma fracture needs separate review.",
+    "DXA measures bone density with very low radiation. It cannot predict every fracture. Medicare criteria from age 70 depend on previous tests and timing. Age alone does not mandate screening.",
+    "https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/preventive-activities-in-general-practice/musculoskeletal/osteoporosis",
+    "https://www9.health.gov.au/mbs/fullDisplay.cfm?q=12320&type=item"
+  ],
+  [
+    "Abdominal aortic aneurysm",
+    "Healthdirect Australia",
+    "Older age, male sex, smoking, vascular disease and family history can raise risk. Ask your GP to weigh these factors together. This guide uses 65 as a discussion prompt only. There is no automatic ultrasound schedule here.",
+    "Ultrasound can find an enlarged aorta without radiation. Small findings may lead to ongoing monitoring and anxiety. Check referral and costs with the clinic. Sudden severe abdominal or back pain can be an emergency. Call 000.",
+    "https://www.healthdirect.gov.au/conditions/heart-diseases/abdominal-aortic-aneurysm"
+  ]
+]
+).then(t=>{topics=t;render()}).catch(()=>main.textContent='Please refresh to load the guide.')
+function resetGuide(){d={};count=1;page=0;render()}
+function select(k,l,opts){labels[k]=l;return '<label>'+l+'<select required name="'+k+'"><option value="">Choose…</option>'+opts.split('|').map(v=>'<option '+(d[k]===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
+function input(k,l,min,max,type='number',step=1){labels[k]=l;return '<label>'+l+'<input name="'+k+'" type="'+type+'" '+(type==='number'?'required':'')+' min="'+min+'" max="'+max+'" step="'+step+'" value="'+(d[k]||'')+'"></label>'}
+function checks(obj){Object.assign(labels,obj);return Object.entries(obj).map(([k,v])=>'<label><input type=checkbox name="'+k+'" '+(d[k]?'checked':'')+'>'+v+'</label>').join('')}
+function group(l,html){return '<fieldset><legend>'+l+'</legend>'+html+'</fieldset>'}
+function info([name,source,body,more,url,extra]){return '<p>'+body+'</p><p>'+more+'</p><a target="_blank" href="'+url+'">'+source+' ↗</a>'+(extra?' · <a target="_blank" href="'+extra+'">Further guidance ↗</a>':'')}
+function smoke(){return ['Current','Former'].includes(d.smoke)}
+function periods(){return smoke()?Array.from({length:count},(_,i)=>[+d['c'+i],+d['y'+i]]):[]}
+function capture(){for(let e of document.forms[0].elements)if(e.name)d[e.name]=e.type==='checkbox'?e.checked:e.value}
+function render(keep=false){
+let body=''
+if(!page)body='<div class="hero"><svg viewBox="0 0 460 460" aria-hidden="true">'+Array.from({length:32},(_,i)=>'<ellipse cx="230" cy="230" rx="204" ry="105" transform="rotate('+i*5.625+' 230 230)" stroke="#e8bd79" opacity=".49" fill="none"/>').join('')+'<path d="M230 165Q235 225 295 230Q235 235 230 295Q225 235 165 230Q225 225 230 165" fill="#ffe4af"/></svg><strong>Australian screening planner</strong><h1>Which screening<br>tests <em>matter to me?</em></h1><p>Explore six areas of preventive health and prepare questions for your next GP visit.</p><button class="go" onclick="page=1;render()">Build my guide　→</button><small>5 steps　·　No sign-up　·　Answers stay on this device</small></div><p>Have symptoms? Seek medical advice promptly. For an emergency call <a href="tel:000">000</a>.</p><h2>Explore the six topics</h2><div class="grid">'+topics.map((t,i)=>'<details><summary><strong>0'+(i+1)+'　'+(i<3?'National program':'Individual review')+'</strong>'+t[0]+'</summary>'+info(t)+'</details>').join('')+'</div>'
+if(page===1)body='<aside class="warn">For chest pain now, severe breathlessness, heavy bleeding or sudden severe abdominal or back pain, call <a href="tel:000">000</a> now.</aside>'+select('sym','Any new or unexplained symptoms, such as a breast lump, blood in stools, persistent cough, coughing blood, pain or weight loss?','Yes or unsure|No')+(d.sym==='Yes or unsure'?'<aside role="alert">Seek medical assessment promptly. Do not wait for screening. For urgent health advice call Healthdirect on <a href="tel:1800022222">1800 022 222</a>.</aside>':d.sym==='No'?input('age','Age in completed years',18,120)+select('sex','Sex recorded at birth','Female|Male|Another variation or unsure')+select('tissue','Breast tissue relevant to mammography?','Yes|No|Unsure')+checks({first:'I identify as Aboriginal and/or Torres Strait Islander (optional)'}):'')
+if(page===2)body=select('smoke','Cigarette smoking history','Never|Former|Current|Unsure')+(smoke()?'<p>Use a separate row for each period of different intensity. Exclude breaks and vaping.</p>'+Array.from({length:count},(_,i)=>'<div class="row">'+input('c'+i,'Cigarettes per day',0.1,300,'number',0.1)+input('y'+i,'Years smoked',0.1,110,'number',0.1)+'</div>').join('')+'<button type=button onclick="capture();count++;render(true)">＋ Add period</button>'+(count>1?'<button type=button onclick="capture();count--;render(true)">Remove last</button>':'')+'<aside id="pack"></aside>'+(d.smoke==='Former'?select('quit','When did you stop?','Within 10 years|More than 10 years ago|Unsure'):'')+checks({enrolled:'Already participating in the national lung screening program'}):'')
+if(page===3)body='<p>Include both sides of your family. Tick all that apply.</p>'+checks({unknown:'Family history incomplete or unknown'})+group('Breast and ovarian cancer',checks({fam:'Breast cancer in a close relative',ovary:'Ovarian cancer or male breast cancer',cluster:'Multiple affected relatives, bilateral cancer or diagnosis before 50',gene:'Known inherited breast cancer variant in me or my family',maternal:'Affected on maternal side',paternal:'Affected on paternal side'}))+group('Bowel cancer',select('f','Affected parents, full siblings or children','0|1|2|3+')+select('s','Affected grandparents, aunts, uncles, half siblings, nieces, nephews or grandchildren','0|1|2+')+checks({early:'A parent, full sibling or child diagnosed before 60',young:'Any of these relatives diagnosed before 50',gutgene:'Known familial bowel cancer syndrome, including Lynch or FAP'})) +checks({prem:'Early heart disease or stroke in a close relative',hip:'Parent with hip fracture',familyAAA:'Family history of abdominal aortic aneurysm'})
+if(page===4)body='<p>Select all that apply. Leave unreported conditions unticked. Bring any uncertain history to your GP.</p>'+group('Cancer and follow-up',checks({pastbreast:'Previous breast cancer',chest:'Chest radiotherapy when young',dense:'Dense breasts on mammography',lungcare:'Lung cancer or lung nodule follow-up',polyps:'Bowel cancer, polyps or inflammatory bowel disease'}))+group('Heart and vessels',checks({cvd:'Established cardiovascular disease or stroke',diabetes:'Diabetes',bp:'High blood pressure',lipids:'High cholesterol',fh:'Familial hypercholesterolaemia',renal:'Chronic kidney disease',vascular:'Peripheral arterial disease',aaa:'Known abdominal aortic aneurysm'})+select('risk','Five-year Australian CVD risk from your clinician','Unknown or not assessed|Under 5%|5 to under 10%|10% or higher'))+group('Bones',checks({fracture:'Fracture from a minor fall or injury',steroids:'Long-term steroid tablets',meno:'Premature menopause',ra:'Rheumatoid arthritis',secondary:'Other cause of bone loss',knownbone:'Diagnosed osteoporosis',weight:'Low body weight',falls:'Frequent falls'})+select('frax','Ten-year FRAX major fracture risk from your clinician','Unknown or not assessed|Under 10%|10% or higher'))
+if(page===5)body='<p>Record your latest screening or assessment. For unresolved results, contact your clinician promptly.</p>'+topics.map(([n],i)=>group(n,select('r'+i,'Result or status','Never|Unsure|Normal|Abnormal / unresolved|Under surveillance')+input('date'+i,'Date if known','1900-01-01',today,'date'))).join('')
+if(page>0&&page<6)body='<section><strong>Step '+page+' of 5</strong><progress max="5" value="'+page+'"></progress><h2>'+['','About you','Smoking history','Family history','Medical history','Previous screening'][page]+'</h2><form autocomplete="off">'+body+'<p id="err" role="alert"></p><nav><button type=button onclick="capture();page--;render()">← Back</button>'+(page===1&&d.sym==='Yes or unsure'?'':'<button class="go">'+(page===5?'View my guide':'Continue')+' →</button>')+'</nav></form></section>'
+if(page===6){
+let {results,py}=evaluate(d,periods())
+body='<strong>Personal GP discussion summary</strong><h2>Your screening questions</h2><p>Age '+d.age+' · '+d.sex+' · Smoking history: '+d.smoke+(smoke()?' · '+Number(py.toFixed(4))+' pack-years':'')+'</p><aside>Use these questions to check the published criteria with your GP. They do not confirm your risk or eligibility. Follow existing care plans. Contact your doctor promptly for abnormal results or symptoms.</aside><nav><button onclick="page=5;render()">← Edit answers</button><button class="go" onclick="print()">Print / save PDF</button></nav>'+results.map((v,i)=>{let [tag,q]=v.split('|');return '<article><strong>'+tag+'</strong><h2>'+topics[i][0]+'</h2><small>Last assessment · '+d['r'+i]+' '+(d['date'+i]||'')+'</small><aside>'+q+'</aside><details><summary>Criteria, benefits and limitations</summary>'+info(topics[i])+'</details></article>'}).join('')+'<h3>History to confirm</h3>'+Object.keys(labels).filter(k=>d[k]===true&&!(k==='enrolled'&&!smoke())||['f','s','risk','frax'].includes(k)||k==='quit'&&d.smoke==='Former').map(k=>'<p>'+labels[k]+(d[k]===true?'':' · '+d[k])+'</p>').join('')+'<p>Unticked conditions were not reported. Bring previous reports, family diagnoses and ages at diagnosis. Check the timing of your next test with your GP.</p>'
+}
+main.innerHTML=body
+if(!keep){window.scrollTo(0,0);main.focus({preventScroll:true})}
+let form=document.forms[0];if(!form)return
+function calc(){let p=document.querySelector('#pack');if(p)p.textContent='Cigarettes per day × years ÷ 20 = '+Number(evaluate(d,periods()).py.toFixed(4))+' pack-years'}
+calc();form.oninput=()=>{capture();calc()};form.onchange=e=>{capture();if(['sym','smoke'].includes(e.target.name))render(true)}
+form.onsubmit=e=>{e.preventDefault();capture();let error=m=>document.querySelector('#err').textContent=m
+if(d.sym!=='No')return;
+if(page===2&&periods().reduce((n,p)=>n+p[1],0)+(d.smoke==='Former'&&d.quit==='More than 10 years ago'?10:0)>=+d.age)return error('Smoking duration and time since quitting must fit within your age.')
+if(page===3&&((d.f==='0'&&d.early)||(d.f==='0'&&d.s==='0'&&d.young)||(d.s==='0'&&d.young&&!d.early)))return error('Check the number of affected relatives and their ages at diagnosis.')
+if(page===5&&topics.some((_,i)=>d['date'+i]&&(d['r'+i]==='Never'||new Date(d['date'+i])<new Date(new Date().setFullYear(new Date().getFullYear()-Number(d.age)-1)))))return error('Check dates against your age and remove dates for tests marked Never.')
+page++;render()}
+}
+window.onbeforeprint=()=>document.querySelectorAll('article details').forEach(el=>el.open=true)
+window.onpagehide=resetGuide
+
+</script></html>
